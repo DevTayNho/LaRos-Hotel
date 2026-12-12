@@ -1,0 +1,58 @@
+﻿# Frontend - Node.js
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Backend - Java / Maven
+**/target/
+*.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local secrets
+**/application-local.properties
+**/application-prod-secrets.properties
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Windows / OS
+Thumbs.db
+.DS_Store
+
+# Database dumps and backups
+
+# Source archives
+
+# Private database dump
+/data.sql
+
+# Local source archive
+/LaRose-source.zip
+**/application.properties
+!**/application.example.properties
+
+# User uploaded files - runtime data
+/larose_be/uploads/*
+!/larose_be/uploads/.gitkeep
+
+# Local backup files
+*.bak
+
+# Unused backend npm lock
+/larose_be/package-lock.json
