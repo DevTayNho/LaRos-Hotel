@@ -65,8 +65,10 @@ const AdminLoginPage = () => {
 
             // Kiểm tra role của user
             if (
-                response.userInfo.roles[0].name !== "ADMIN" &&
-                response.userInfo.roles[0].name !== "superadmin"
+!(response.userInfo.roles ?? []).some(
+    role => ["admin", "superadmin"].includes(role.name?.toLowerCase())
+)
+
             ) {
                 toast.error("❌ Bạn không có quyền truy cập trang quản trị!", {
                     position: "top-right",

@@ -1,0 +1,21 @@
+Ten du an: LaRos Hotel
+
+Frontend:
+- React 19, Vite 7, Tailwind CSS 4
+- Entry point: index.html, src/main.jsx
+- Dependency: package.json
+- Build: npm run build
+- Output: dist/
+- Port host: 23000
+
+Backend:
+- Java 17, Spring Boot 3.5.6
+- Entry point: com.larose.Application
+- Dependency: pom.xml
+- Build: mvn clean package
+- Output: file JAR
+- Port host: 28080
+
+Database: MySQL, port noi bo 3306
+Bien moi truong: DB, JWT, MAIL, VNPAY, CLOUDINARY
+Frontend API: https://api.phamkien.io.vn

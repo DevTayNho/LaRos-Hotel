@@ -118,7 +118,7 @@ public class SecurityConfig {
                     "/api/reviews/admin",
                     "/api/reviews/response/**",
                     "/api/staff/**",
-                    "/api.admin/**",
+                    "/api/admin/**",
                     "/api/manager/**"
                 ).hasRole("ADMIN")
                 

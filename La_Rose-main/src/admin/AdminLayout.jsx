@@ -12,8 +12,9 @@ const AdminLayout = () => {
         const currentUser = session.getUser();
         if (
             !currentUser ||
-            (currentUser.roles[0].name.toLowerCase() !== "admin" &&
-                currentUser.roles[0].name.toLowerCase() !== "superadmin")
+            ((!(currentUser?.roles ?? []).some(
+    role => ["admin", "superadmin"].includes(role.name?.toLowerCase())
+)))
         ) {
             navigate("/admin/login");
             return;

@@ -50,7 +50,7 @@ public class UserService {
                 .emailVerified(false)
                 .isActive(true)
                 .oauthProvider(OAuthProvider.none)
-                .roles(this.getRolesFromRequest(req.getRoles()))
+		.roles(this.getRolesFromRequest(Set.of(RoleName.USER.name())))
                 .build();
 
         User savedUser = userRepository.save(user);

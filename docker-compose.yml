@@ -1,0 +1,58 @@
+name: larose
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./larose_be
+    image: larose-backend:1.0
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ""
+      DB_USERNAME: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      APP_UPLOAD_DIR: /app/uploads
+    ports:
+      - "127.0.0.1:28080:8080"
+    volumes:
+      - uploads_data:/app/uploads
+
+  frontend:
+    build:
+      context: ./La_Rose-main
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+    image: larose-frontend:1.0
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:23000:80"
+
+volumes:
+  db_data:
+  uploads_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.250.100.0/24
